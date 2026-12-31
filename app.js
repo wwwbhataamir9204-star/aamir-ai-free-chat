@@ -75,6 +75,8 @@ function createNewChat() {
   sidebar.classList.remove("open");
 }
 
+
+
 function addMessage(text, sender) {
   const div = document.createElement("div");
   div.className = sender;
@@ -90,7 +92,6 @@ function addMessage(text, sender) {
       .replace(/^### (.*)$/gm, "<h3>$1</h3>")
       .replace(/^## (.*)$/gm, "<h3>$1</h3>")
       .replace(/^\* (.*)$/gm, "• $1")
-      .replace(/^(\d+)\. (.*)$/gm, "$1. $2")
       .replace(/\n/g, "<br>");
 
     div.innerHTML = formatted;
@@ -100,9 +101,17 @@ function addMessage(text, sender) {
 
   messages.appendChild(div);
   messages.scrollTop = messages.scrollHeight;
-
   return div;
 }
+function showChat() {
+  messages.innerHTML = "";
+
+  const chat = currentChat();
+
+  if (!chat || chat.messages.length === 0) {
+    welcome.style.display = "block";
+    return;
+  }
 
   welcome.style.display = "none";
 
