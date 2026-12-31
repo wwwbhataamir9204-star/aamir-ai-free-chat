@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Aamir AI Free Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <h2>✦ Aamir AI Free Chat</h2>
+    <button id="closeSidebar">×</button>
+  </div>
+
+  <button id="sidebarNewChat">＋ New Chat</button>
+
+  <h3>Chat History</h3>
+  <div id="historyList"></div>
+
+  <div class="profile">
+    <div class="avatar">AG</div>
+    <span>Aamir Gull</span>
+    <button id="profileMenu">⋮</button>
+  </div>
+</aside>
+  <header class="header">
+    <button id="openSidebar">☰</button>
+    <h2>✦ Aamir AI <span>Free Chat</span></h2>
+    <button id="newChat">＋</button>
+  </header>
+<div id="authArea">
+  <h2>Welcome to Aamir AI</h2>
+  <p>Sign in to continue</p>
+
+  <button id="googleLoginBtn" class="google-login">
+    <span class="google-logo">G</span>
+    Continue with Google
+  </button>
+
+  <div class="auth-divider">OR</div>
+
+  <label>Phone Number</label>
+
+  <div class="phone-input">
+    <span>🇮🇳 +91</span>
+    <input type="tel" id="phoneNumber" placeholder="Enter mobile number">
+  </div>
+
+  <button id="sendOtpBtn" class="otp-button">Send OTP</button>
+
+  <div id="recaptcha-container"></div>
+
+  <label>Enter OTP</label>
+  <input type="text" id="otpCode" class="otp-input"
+    placeholder="------" maxlength="6" inputmode="numeric">
+
+  <button id="verifyOtpBtn" class="otp-button">Verify OTP</button>
+
+  <p id="authMessage"></p>
+</div>
+  <main class="main">
+    <div class="welcome" id="welcome">
+      <div class="logo">✦</div>
+      <h1>How can I help you?</h1>
+      <p>Ask anything. Create anything.</p>
+    </div>
+
+    <div id="chatMessages" class="messages"></div>
+  </main>
+
+  <section class="tools">
+    <button id="imageModeBtn">🎨 Image Generate</button>
+    <button>✦ AI Chat</button>
+    <button>▧ Images</button>
+    <button>▶ Videos</button>
+  </section>
+
+  <footer class="input-area">
+    <textarea id="userInput" placeholder="Ask Aamir AI anything..."></textarea>
+    <button id="sendBtn">➤</button>
+  </footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
