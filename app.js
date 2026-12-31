@@ -78,21 +78,31 @@ function createNewChat() {
 function addMessage(text, sender) {
   const div = document.createElement("div");
   div.className = sender;
-  div.textContent = text;
+
+  if (sender === "ai-message") {
+    let formatted = text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+    formatted = formatted
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+      .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+      .replace(/^## (.*)$/gm, "<h3>$1</h3>")
+      .replace(/^\* (.*)$/gm, "• $1")
+      .replace(/^(\d+)\. (.*)$/gm, "$1. $2")
+      .replace(/\n/g, "<br>");
+
+    div.innerHTML = formatted;
+  } else {
+    div.textContent = text;
+  }
+
   messages.appendChild(div);
   messages.scrollTop = messages.scrollHeight;
+
   return div;
 }
-
-function showChat() {
-  messages.innerHTML = "";
-
-  const chat = currentChat();
-
-  if (!chat || chat.messages.length === 0) {
-    welcome.style.display = "block";
-    return;
-  }
 
   welcome.style.display = "none";
 
